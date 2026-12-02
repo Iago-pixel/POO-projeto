@@ -5,5 +5,12 @@
     "email": "admin",
     "fone": "fone",
     "senha": "1234"
+  },
+  {
+    "id": 2,
+    "nome": "Iago",
+    "email": "Iago@ifrn",
+    "fone": "84996012545",
+    "senha": "1234"
   }
 ]

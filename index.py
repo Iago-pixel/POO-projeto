@@ -5,6 +5,8 @@ from templates.reajustarprodutoui import ReajustarProdutoUI
 from templates.abrircontaui import AbrirContaUI
 from templates.loginui import LoginUI
 from templates.perfilclienteui import PerfilClienteUI
+from templates.listarvendasui import ListarVendasUI
+from templates.listarprodutosui import ListarProdutosUI
 from service import Service
 import streamlit as st
 
@@ -12,11 +14,18 @@ import streamlit as st
 class IndexUI:
     @staticmethod
     def menu_admin():
-        op = st.sidebar.selectbox("Menu", ["Cadastro de Clientes", "Cadastro de Categorias", "Cadastro de Produtos", "Reajustar Preços"])
+        op = st.sidebar.selectbox("Menu", [
+            "Cadastro de Clientes",
+            "Cadastro de Categorias",
+            "Cadastro de Produtos",
+            "Reajustar Preços",
+            "Listar as Vendas"
+        ])
         if op == "Cadastro de Clientes": ManterClienteUI.main()
         if op == "Cadastro de Categorias": ManterCategoriaUI.main()
         if op == "Cadastro de Produtos": ManterProdutoUI.main()
         if op == "Reajustar Preços": ReajustarProdutoUI.main()
+        if op == "Listar as Vendas": ListarVendasUI.main()
 
     @staticmethod
     def menu_visitante():
@@ -26,8 +35,9 @@ class IndexUI:
 
     @staticmethod
     def menu_cliente():
-        op = st.sidebar.selectbox("Menu", ["Meus Dados"])
+        op = st.sidebar.selectbox("Menu", ["Meus Dados", "Listar Produtos"])
         if op == "Meus Dados": PerfilClienteUI.main()
+        if op == "Listar Produtos": ListarProdutosUI.main()
 
     @classmethod
     def sidebar(cls):

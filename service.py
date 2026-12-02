@@ -4,6 +4,7 @@ from models.produto import Produto
 from models.clientedao import ClienteDAO
 from models.categoriadao import CategoriaDAO
 from models.produtodao import ProdutoDAO
+from models.vendadao import VendaDAO
 
 
 class Service:
@@ -80,6 +81,10 @@ class Service:
         for produto in produtos:
             preco = produto.preco * (porcentagem_do_preco/100)
             cls.produto_atualizar(produto.id, produto.descricao, preco, produto.estoque, produto.id_categoria)
+
+    @staticmethod
+    def venda_listar():
+        return VendaDAO().listar()
 
     @classmethod
     def cliente_criar_admin(cls):

@@ -1,9 +1,10 @@
 class Cliente:
-    def __init__(self, id, nome, email, fone):
+    def __init__(self, id, nome, email, fone, senha):
         self.id = id
         self.nome = nome
         self.email = email
         self.fone = fone
+        self.senha = senha
 
     @property
     def id(self):
@@ -21,6 +22,10 @@ class Cliente:
     def fone(self):
         return self.__fone
 
+    @property
+    def senha(self):
+        return self.__senha
+
     @id.setter
     def id(self, id):
         if id < 1:
@@ -37,8 +42,6 @@ class Cliente:
     def email(self, e):
         if e == "":
             raise ValueError("O e-mail é obrigatório!")
-        if not "@" in e:
-            raise ValueError("Esse e-mail é inválido!")
         self.__email = e
 
     @fone.setter
@@ -46,6 +49,12 @@ class Cliente:
         if f == "":
             raise ValueError("O telefone é obrigatório!")
         self.__fone = f
+
+    @senha.setter
+    def senha(self, s):
+        if s == "":
+            raise ValueError("A senha é obrigatória!")
+        self.__senha = s
 
     def __str__(self):
         return f"id {self.id} - {self.nome} - {self.email} - tel. {self.fone}"
@@ -55,7 +64,8 @@ class Cliente:
             "id": self.id,
             "nome": self.nome,
             "email": self.email,
-            "fone": self.fone
+            "fone": self.fone,
+            "senha": self.senha
         }
 
     @classmethod

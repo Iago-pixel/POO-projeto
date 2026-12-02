@@ -28,8 +28,9 @@ class ManterClienteUI:
         nome = st.text_input("Informe o nome")
         email = st.text_input("Informe o e-mail")
         fone = st.text_input("Informe o telefone")
+        senha = st.text_input("Informe a senha", type="password")
         if st.button("Inserir"):
-            Service.cliente_inserir(nome, email, fone)
+            Service.cliente_inserir(nome, email, fone, senha)
             st.success("Cliente inserido com sucesso")
             time.sleep(2)
             st.rerun()
@@ -43,9 +44,10 @@ class ManterClienteUI:
             nome = st.text_input("Novo nome", op.nome)
             email = st.text_input("Novo e-mail", op.email)
             fone = st.text_input("Novo fone", op.fone)
+            senha = st.text_input("Informe a senha", op.senha, type="password")
             if st.button("Atualizar"):
                 id = op.id
-                Service.cliente_atualizar(id, nome, email, fone)
+                Service.cliente_atualizar(id, nome, email, fone, senha)
                 st.success("Cliente atualizado com sucesso")
                 time.sleep(2)
                 st.rerun()

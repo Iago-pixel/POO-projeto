@@ -8,8 +8,8 @@ from models.produtodao import ProdutoDAO
 
 class Service:
     @staticmethod
-    def cliente_inserir(nome, email, fone):
-        obj = Cliente(1, nome, email, fone)
+    def cliente_inserir(nome, email, fone, senha):
+        obj = Cliente(1, nome, email, fone, senha)
         ClienteDAO().inserir(obj)
 
     @staticmethod
@@ -21,8 +21,8 @@ class Service:
         return ClienteDAO().listar_id(id)
 
     @staticmethod
-    def cliente_atualizar(id, nome, email, fone):
-        obj = Cliente(id, nome, email, fone)
+    def cliente_atualizar(id, nome, email, fone, senha):
+        obj = Cliente(id, nome, email, fone, senha)
         ClienteDAO().atualizar(obj)
 
     @staticmethod
@@ -80,3 +80,16 @@ class Service:
         for produto in produtos:
             preco = produto.preco * (porcentagem_do_preco/100)
             cls.produto_atualizar(produto.id, produto.descricao, preco, produto.estoque, produto.id_categoria)
+
+    @classmethod
+    def cliente_criar_admin(cls):
+        for c in cls.cliente_listar():
+            if c.email == "admin": return
+        cls.cliente_inserir("admin", "admin", "fone", "1234")
+
+    @staticmethod
+    def cliente_autenticar(email, senha):
+        for c in Service.cliente_listar():
+            if c.email == email and c.senha == senha:
+                return {"id": c.id, "nome": c.nome}
+        return None

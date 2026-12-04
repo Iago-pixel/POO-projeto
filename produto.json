@@ -3,21 +3,21 @@
     "id": 1,
     "descricao": "mesa",
     "preco": 450.0,
-    "estoque": 7,
+    "estoque": 5,
     "id_categoria": 2
   },
   {
     "id": 2,
     "descricao": "pia",
     "preco": 112.5,
-    "estoque": 14,
+    "estoque": 0,
     "id_categoria": 3
   },
   {
     "id": 3,
     "descricao": "spray verde",
     "preco": 15.0,
-    "estoque": 10,
+    "estoque": 9,
     "id_categoria": 2
   }
 ]

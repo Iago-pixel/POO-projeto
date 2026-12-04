@@ -1,10 +1,10 @@
 class VendaItem:
-    def __init__(self, id, q, p, id_ven, id_pr):
+    def __init__(self, id, qtd, preco, id_venda, id_produto):
         self.id = id
-        self.qtd = q
-        self.preco = p
-        self.id_venda = id_ven
-        self.id_produto = id_pr
+        self.qtd = qtd
+        self.preco = preco
+        self.id_venda = id_venda
+        self.id_produto = id_produto
 
     @property
     def id(self):

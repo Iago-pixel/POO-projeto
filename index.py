@@ -7,6 +7,10 @@ from templates.loginui import LoginUI
 from templates.perfilclienteui import PerfilClienteUI
 from templates.listarvendasui import ListarVendasUI
 from templates.listarprodutosui import ListarProdutosUI
+from templates.inserirprodutocarrinhoui import InserirProdutoCarrinho
+from templates.visualizarcarrinhoui import VisualizarCarrinhoUI
+from templates.comprarcarrinhoui import ComprarCarrinhoUI
+from templates.listarcomprasui import ListarComprasUI
 from service import Service
 import streamlit as st
 
@@ -35,9 +39,20 @@ class IndexUI:
 
     @staticmethod
     def menu_cliente():
-        op = st.sidebar.selectbox("Menu", ["Meus Dados", "Listar Produtos"])
+        op = st.sidebar.selectbox("Menu", [
+            "Meus Dados",
+            "Listar Produtos",
+            "Inserir Produto no Carrinho",
+            "Visualizar Carrinho",
+            "Comprar o Carrinho",
+            "Listar Minhas Compras"
+        ])
         if op == "Meus Dados": PerfilClienteUI.main()
         if op == "Listar Produtos": ListarProdutosUI.main()
+        if op == "Inserir Produto no Carrinho": InserirProdutoCarrinho.main()
+        if op == "Visualizar Carrinho": VisualizarCarrinhoUI.main()
+        if op == "Comprar o Carrinho": ComprarCarrinhoUI.main()
+        if op == "Listar Minhas Compras": ListarComprasUI.main()
 
     @classmethod
     def sidebar(cls):

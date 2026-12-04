@@ -12,5 +12,19 @@
     "email": "Iago@ifrn",
     "fone": "84996012545",
     "senha": "1234"
+  },
+  {
+    "id": 3,
+    "nome": "Iago",
+    "email": "iago",
+    "fone": "84996012545",
+    "senha": "1234"
+  },
+  {
+    "id": 4,
+    "nome": "Ester",
+    "email": "ester@ester.com",
+    "fone": "1234",
+    "senha": "1234"
   }
 ]

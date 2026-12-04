@@ -2,12 +2,12 @@ import datetime as dt
 
 
 class Venda:
-    def __init__(self, id, id_cl):
+    def __init__(self, id, id_cliente):
         self.id = id
         self.data = dt.datetime.now()
         self.carrinho = True
         self.total = 0
-        self.id_cliente = id_cl
+        self.id_cliente = id_cliente
 
     @property
     def id(self):

@@ -1,10 +1,13 @@
 from models.cliente import Cliente
 from models.categoria import Categoria
 from models.produto import Produto
+from models.venda import Venda
+from models.vendaitem import VendaItem
 from models.clientedao import ClienteDAO
 from models.categoriadao import CategoriaDAO
 from models.produtodao import ProdutoDAO
 from models.vendadao import VendaDAO
+from models.vendaitemdao import VendaItemDAO
 
 
 class Service:
@@ -83,8 +86,55 @@ class Service:
             cls.produto_atualizar(produto.id, produto.descricao, preco, produto.estoque, produto.id_categoria)
 
     @staticmethod
+    def venda_inserir(id_cl):
+        obj = Venda(1, id_cl)
+        VendaDAO().inserir(obj)
+
+    @staticmethod
     def venda_listar():
         return VendaDAO().listar()
+
+    @staticmethod
+    def venda_atualizar_total(id, id_cliente, novo_total):
+        obj = Venda(id, id_cliente)
+        obj.total = novo_total
+        VendaDAO().atualizar(obj)
+
+    @classmethod
+    def pegar_carrinho(cls, usuario_id):
+        vendas = cls.venda_listar()
+        for venda in vendas:
+            if venda.carrinho:
+                return venda
+        cls.venda_inserir(usuario_id)
+        vendas = cls.venda_listar()
+        for venda in vendas:
+            if venda.carrinho:
+                return venda
+
+    @staticmethod
+    def vender_carrinho(id, id_cliente, total):
+        obj = Venda(id, id_cliente)
+        obj.total = total
+        obj.carrinho = False
+        VendaDAO().atualizar(obj)
+
+    @staticmethod
+    def venda_item_inserir(preco, id_venda, id_produto):
+        obj = VendaItem(1, 1, preco, id_venda, id_produto)
+        VendaItemDAO().inserir(obj)
+
+    @staticmethod
+    def venda_item_listar():
+        return VendaItemDAO().listar()
+
+    @staticmethod
+    def venda_item_atualizar(id, qtd, preco, id_venda, id_produto):
+        obj = VendaItem(id, qtd, preco, id_venda, id_produto)
+        VendaItemDAO().atualizar(obj)
+
+    def venda_item_excluir(id):
+        VendaItemDAO().excluir(id)
 
     @classmethod
     def cliente_criar_admin(cls):

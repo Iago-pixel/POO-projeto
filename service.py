@@ -11,8 +11,11 @@ from models.vendaitemdao import VendaItemDAO
 
 
 class Service:
-    @staticmethod
-    def cliente_inserir(nome, email, fone, senha):
+    @classmethod
+    def cliente_inserir(cls, nome, email, fone, senha):
+        for c in cls.cliente_listar():
+            if c.email == email:
+                raise ValueError("E-mail já cadastrado!")
         obj = Cliente(1, nome, email, fone, senha)
         ClienteDAO().inserir(obj)
 
@@ -24,17 +27,26 @@ class Service:
     def cliente_listar_id(id):
         return ClienteDAO().listar_id(id)
 
-    @staticmethod
-    def cliente_atualizar(id, nome, email, fone, senha):
+    @classmethod
+    def cliente_atualizar(cls, id, nome, email, fone, senha):
+        for c in cls.cliente_listar():
+            if c.email == email and c.id != id:
+                raise ValueError("E-mail já cadastrado!")
         obj = Cliente(id, nome, email, fone, senha)
         ClienteDAO().atualizar(obj)
 
-    @staticmethod
-    def cliente_excluir(id):
+    @classmethod
+    def cliente_excluir(cls, id):
+        for venda in cls.venda_listar():
+            if venda.id_cliente == id:
+                raise Exception("Cliente possui vendas cadastradas!")
         ClienteDAO().excluir(id)
 
-    @staticmethod
-    def categoria_inserir(descricao):
+    @classmethod
+    def categoria_inserir(cls, descricao):
+        for c in cls.categoria_listar():
+            if c.descricao == descricao:
+                raise ValueError("Descrição já cadastrada!")
         obj = Categoria(1, descricao)
         CategoriaDAO().inserir(obj)
 
@@ -46,17 +58,26 @@ class Service:
     def categoria_listar_id(id):
         return CategoriaDAO().listar_id(id)
 
-    @staticmethod
-    def categoria_atualizar(id, descricao):
+    @classmethod
+    def categoria_atualizar(cls, id, descricao):
+        for c in cls.categoria_listar():
+            if c.descricao == descricao and c.id != id:
+                raise ValueError("Descrição já cadastrada!")
         obj = Categoria(id, descricao)
         CategoriaDAO().atualizar(obj)
 
-    @staticmethod
-    def categoria_excluir(id):
+    @classmethod
+    def categoria_excluir(cls, id):
+        for produto in cls.produto_listar():
+            if produto.id_categoria == id:
+                raise Exception("Produtos cadastrados nessa categoria!")
         CategoriaDAO().excluir(id)
 
-    @staticmethod
-    def produto_inserir(descricao, preco, estoque, id_categoria):
+    @classmethod
+    def produto_inserir(cls, descricao, preco, estoque, id_categoria):
+        for produto in cls.produto_listar():
+            if produto.descricao == descricao:
+                raise ValueError("Descrição já cadastrada!")
         obj = Produto(1, descricao, preco, estoque, id_categoria)
         ProdutoDAO().inserir(obj)
 
@@ -68,17 +89,25 @@ class Service:
     def produto_listar_id(id):
         return ProdutoDAO().listar_id(id)
 
-    @staticmethod
-    def produto_atualizar(id, descricao, preco, estoque, id_categoria):
+    @classmethod
+    def produto_atualizar(cls, id, descricao, preco, estoque, id_categoria):
+        for produto in cls.produto_listar():
+            if produto.descricao == descricao and produto.id != id:
+                raise ValueError("Descrição já cadastrada!")
         obj = Produto(id, descricao, preco, estoque, id_categoria)
         ProdutoDAO().atualizar(obj)
 
-    @staticmethod
-    def produto_excluir(id):
+    @classmethod
+    def produto_excluir(cls, id):
+        for item_vendido in cls.venda_item_listar():
+            if item_vendido.id_produto == id:
+                raise Exception("Produto incluído em carrinho ou venda!")
         ProdutoDAO().excluir(id)
 
     @classmethod
     def produto_reajustar(cls, percentual):
+        if percentual == 0:
+            raise ValueError("Percentual não pode ser 0!")
         porcentagem_do_preco = 100 + percentual
         produtos = ProdutoDAO().listar()
         for produto in produtos:
@@ -119,8 +148,11 @@ class Service:
         obj.carrinho = False
         VendaDAO().atualizar(obj)
 
-    @staticmethod
-    def venda_item_inserir(preco, id_venda, id_produto):
+    @classmethod
+    def venda_item_inserir(cls, preco, id_venda, id_produto):
+        produto = cls.produto_listar_id(id_produto)
+        if produto.estoque < 0:
+            raise Exception("Estoque do produto é inválido!")
         obj = VendaItem(1, 1, preco, id_venda, id_produto)
         VendaItemDAO().inserir(obj)
 
@@ -128,8 +160,11 @@ class Service:
     def venda_item_listar():
         return VendaItemDAO().listar()
 
-    @staticmethod
-    def venda_item_atualizar(id, qtd, preco, id_venda, id_produto):
+    @classmethod
+    def venda_item_atualizar(cls, id, qtd, preco, id_venda, id_produto):
+        produto = cls.produto_listar_id(id_produto)
+        if produto.estoque < 0:
+            raise Exception("Estoque do produto é inválido!")
         obj = VendaItem(id, qtd, preco, id_venda, id_produto)
         VendaItemDAO().atualizar(obj)
 

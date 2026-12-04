@@ -12,5 +12,12 @@
     "preco": 450.0,
     "id_venda": 1,
     "id_produto": 1
+  },
+  {
+    "id": 4,
+    "qtd": 1,
+    "preco": 450.0,
+    "id_venda": 2,
+    "id_produto": 1
   }
 ]

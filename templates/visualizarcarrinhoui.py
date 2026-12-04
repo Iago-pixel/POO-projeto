@@ -17,9 +17,14 @@ class VisualizarCarrinhoUI:
                 st.write(f"{produto.descricao} -- R$ {item.preco:.2f} -- qtd: {item.qtd}")
                 if st.button("Adicionar unidade", key=f"add-{item.id}"):
                     if produto.estoque > 0:
-                        Service.venda_item_atualizar(item.id, item.qtd + 1, item.preco, item.id_venda, item.id_produto)
+                        try:
+                            Service.venda_item_atualizar(item.id, item.qtd + 1, item.preco, item.id_venda, item.id_produto)
+                            Service.produto_atualizar(produto.id, produto.descricao, produto.preco, produto.estoque - 1, produto.id_categoria)
+                        except Exception as e:
+                            st.error(e)
+                            time.sleep(2)
+                            st.rerun()
                         Service.venda_atualizar_total(carrinho.id, usuario_id, carrinho.total + item.preco)
-                        Service.produto_atualizar(produto.id, produto.descricao, produto.preco, produto.estoque - 1, produto.id_categoria)
                         st.success("Quantidade atualizada")
                         time.sleep(2)
                         st.rerun()

@@ -19,8 +19,13 @@ class InserirProdutoCarrinho:
                 st.write(f"{produto.descricao} -- R$ {produto.preco:.2f} -- qtd: {produto.estoque}")
                 desable_button = produto.id in ids_produtos_no_carrinho or produto.estoque == 0
                 if st.button("Inserir no carrinho", key=produto.id, disabled=desable_button):
-                    Service.venda_item_inserir(produto.preco, carrinho.id, produto.id)
-                    Service.produto_atualizar(produto.id, produto.descricao, produto.preco, produto.estoque - 1, produto.id_categoria)
+                    try:
+                        Service.venda_item_inserir(produto.preco, carrinho.id, produto.id)
+                        Service.produto_atualizar(produto.id, produto.descricao, produto.preco, produto.estoque - 1, produto.id_categoria)
+                    except Exception as e:
+                        st.error(e)
+                        time.sleep(2)
+                        st.rerun()
                     Service.venda_atualizar_total(carrinho.id, usuario_id, carrinho.total + produto.preco)
                     st.success("Produto adicionado ao carrinho com sucesso")
                     time.sleep(2)

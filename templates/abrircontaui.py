@@ -12,7 +12,12 @@ class AbrirContaUI:
         fone = st.text_input("Informe o telefone")
         senha = st.text_input("Informe a senha", type="password")
         if st.button("Inserir"):
-            Service.cliente_inserir(nome, email, fone, senha)
+            try:
+                Service.cliente_inserir(nome, email, fone, senha)
+            except Exception as e:
+                st.error(e)
+                time.sleep(2)
+                st.rerun()
             st.success("Conta criada com sucesso")
             time.sleep(2)
             st.rerun()

@@ -37,6 +37,8 @@ class Venda:
 
     @data.setter
     def data(self, d):
+        if d > dt.datetime.now():
+            raise ValueError("A data não pode estar no futuro")
         self.__data = d
 
     @carrinho.setter

@@ -30,7 +30,12 @@ class ManterClienteUI:
         fone = st.text_input("Informe o telefone")
         senha = st.text_input("Informe a senha", type="password")
         if st.button("Inserir"):
-            Service.cliente_inserir(nome, email, fone, senha)
+            try:
+                Service.cliente_inserir(nome, email, fone, senha)
+            except Exception as e:
+                st.error(e)
+                time.sleep(2)
+                st.rerun()
             st.success("Cliente inserido com sucesso")
             time.sleep(2)
             st.rerun()
@@ -47,7 +52,12 @@ class ManterClienteUI:
             senha = st.text_input("Informe a senha", op.senha, type="password")
             if st.button("Atualizar"):
                 id = op.id
-                Service.cliente_atualizar(id, nome, email, fone, senha)
+                try:
+                    Service.cliente_atualizar(id, nome, email, fone, senha)
+                except Exception as e:
+                    st.error(e)
+                    time.sleep(2)
+                    st.rerun()
                 st.success("Cliente atualizado com sucesso")
                 time.sleep(2)
                 st.rerun()
@@ -60,7 +70,12 @@ class ManterClienteUI:
             op = st.selectbox("Exclusão de Clientes", clientes)
             if st.button("Excluir"):
                 id = op.id
-                Service.cliente_excluir(id)
+                try:
+                    Service.cliente_excluir(id)
+                except Exception as e:
+                    st.error(e)
+                    time.sleep(2)
+                    st.rerun()
                 st.success("Cliente excluído com sucesso")
                 time.sleep(2)
                 st.rerun()

@@ -14,5 +14,10 @@ class PerfilClienteUI:
         senha = st.text_input("Informe a nova senha", op.senha, type="password")
         if st.button("Atualizar"):
             id = op.id
-            Service.cliente_atualizar(id, nome, email, fone, senha)
+            try:
+                Service.cliente_atualizar(id, nome, email, fone, senha)
+            except Exception as e:
+                st.error(e)
+                time.sleep(2)
+                st.rerun()
             st.success("Cliente atualizado com sucesso")

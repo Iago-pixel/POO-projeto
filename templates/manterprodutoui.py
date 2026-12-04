@@ -30,7 +30,12 @@ class ManterProdutoUI:
         estoque = st.number_input("Informe o estoque", 0, step=1,format="%i")
         id_categoria = st.number_input("Informe o id da categoria", 1, step=1,format="%i")
         if st.button("Inserir"):
-            Service.produto_inserir(descricao, preco, estoque, id_categoria)
+            try:
+                Service.produto_inserir(descricao, preco, estoque, id_categoria)
+            except Exception as e:
+                st.error(e)
+                time.sleep(2)
+                st.rerun()
             st.success("Produto inserido com sucesso")
             time.sleep(2)
             st.rerun()
@@ -47,7 +52,12 @@ class ManterProdutoUI:
             id_categoria = st.number_input("Novo id de categoria", 1, value=op.id_categoria, step=1,format="%i")
             if st.button("Atualizar"):
                 id = op.id
-                Service.produto_atualizar(id, descricao, preco, estoque, id_categoria)
+                try:
+                    Service.produto_atualizar(id, descricao, preco, estoque, id_categoria)
+                except Exception as e:
+                    st.error(e)
+                    time.sleep(2)
+                    st.rerun()
                 st.success("Produto atualizado com sucesso")
                 time.sleep(2)
                 st.rerun()
@@ -60,7 +70,12 @@ class ManterProdutoUI:
             op = st.selectbox("Exclusão de Produtos", produtos)
             if st.button("Excluir"):
                 id = op.id
-                Service.produto_excluir(id)
+                try:
+                    Service.produto_excluir(id)
+                except Exception as e:
+                    st.error(e)
+                    time.sleep(2)
+                    st.rerun()
                 st.success("Produto excluído com sucesso")
                 time.sleep(2)
                 st.rerun()

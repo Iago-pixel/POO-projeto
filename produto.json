@@ -3,7 +3,7 @@
     "id": 1,
     "descricao": "mesa",
     "preco": 450.0,
-    "estoque": 5,
+    "estoque": 4,
     "id_categoria": 2
   },
   {

@@ -1,23 +1,30 @@
 [
   {
-    "id": 2,
-    "qtd": 15,
-    "preco": 112.5,
-    "id_venda": 1,
+    "id": 5,
+    "qtd": 1,
+    "preco": 1000,
+    "id_venda": 3,
+    "id_produto": 1
+  },
+  {
+    "id": 6,
+    "qtd": 1,
+    "preco": 4000,
+    "id_venda": 4,
     "id_produto": 2
   },
   {
-    "id": 3,
+    "id": 7,
     "qtd": 1,
-    "preco": 450.0,
-    "id_venda": 1,
-    "id_produto": 1
+    "preco": 4000,
+    "id_venda": 5,
+    "id_produto": 2
   },
   {
-    "id": 4,
+    "id": 8,
     "qtd": 1,
-    "preco": 450.0,
-    "id_venda": 2,
-    "id_produto": 1
+    "preco": 4000,
+    "id_venda": 6,
+    "id_produto": 2
   }
 ]

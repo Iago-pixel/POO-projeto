@@ -1,0 +1,14 @@
+[
+  {
+    "id": 2,
+    "status": "enviado",
+    "id_venda": 6,
+    "id_entregador": 2
+  },
+  {
+    "id": 1,
+    "status": "entregue",
+    "id_venda": 5,
+    "id_entregador": 2
+  }
+]

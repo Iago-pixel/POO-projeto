@@ -11,9 +11,10 @@ class AbrirContaUI:
         email = st.text_input("Informe o e-mail")
         fone = st.text_input("Informe o telefone")
         senha = st.text_input("Informe a senha", type="password")
+        tipo = st.selectbox("Tipo", ["cliente", "entregador"])
         if st.button("Inserir"):
             try:
-                Service.cliente_inserir(nome, email, fone, senha)
+                Service.cliente_inserir(nome, email, fone, senha, tipo)
             except Exception as e:
                 st.error(e)
                 time.sleep(2)

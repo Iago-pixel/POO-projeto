@@ -4,20 +4,23 @@
     "nome": "admin",
     "email": "admin",
     "fone": "fone",
-    "senha": "1234"
+    "senha": "1234",
+    "tipo": "admin"
   },
   {
     "id": 2,
-    "nome": "Iago",
-    "email": "Iago@ifrn",
-    "fone": "84996012545",
-    "senha": "1234"
+    "nome": "Gilbert",
+    "email": "gilbert@escolar.ifrn.edu.br",
+    "fone": "5454324",
+    "senha": "1234",
+    "tipo": "entregador"
   },
   {
-    "id": 4,
+    "id": 3,
     "nome": "Ester",
-    "email": "ester@ester.com",
-    "fone": "1234",
-    "senha": "1234"
+    "email": "ester@ester",
+    "fone": "5353534",
+    "senha": "1234",
+    "tipo": "cliente"
   }
 ]

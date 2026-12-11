@@ -63,7 +63,7 @@ class Venda:
         carrinho = "Está no carrinho" if self.carrinho else "Não está no carrinho"
         total = f"R$ {self.total:.2f}"
         id_cliente = self.id_cliente
-        return f"id {id} - criado em {data} - {carrinho} - total: {total} - id do cliente {id_cliente}"
+        return f"id {id} - última atualização em {data} - {carrinho} - total: {total} - id do cliente {id_cliente}"
 
     def to_json(self):
         return {

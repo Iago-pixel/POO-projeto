@@ -14,7 +14,11 @@ class VisualizarCarrinhoUI:
         else:
             for item in itens_carrinho:
                 produto = Service.produto_listar_id(item.id_produto)
-                st.write(f"{produto.descricao} -- R$ {item.preco:.2f} -- qtd: {item.qtd}")
+                if produto.imagem == "":
+                    st.write(f"{produto.descricao} -- R$ {produto.preco:.2f} -- qtd: {item.qtd}")
+                else:
+                    st.image(produto.imagem, caption=produto.descricao, width="content")
+                    st.write(f"R$ {produto.preco:.2f} -- qtd: {item.qtd}")
                 if st.button("Adicionar unidade", key=f"add-{item.id}"):
                     if produto.estoque > 0:
                         try:

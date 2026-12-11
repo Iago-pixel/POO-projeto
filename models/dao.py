@@ -11,7 +11,7 @@ class DAO:
         self.__abrir()
         if len(self._objetos) == 0: id = 0
         else: id = (max(self._objetos, key=lambda x:x.id)).id
-        obj.id += 1
+        obj.id = id + 1
         self._objetos.append(obj)
         self.__salvar()
 
@@ -39,8 +39,9 @@ class DAO:
             self.__salvar()
 
     def __salvar(self):
+        list_dic = [obj.to_json() for obj in self._objetos]
         with open(self.__arquivo, mode="w") as f:
-            json.dump(self._objetos, f, default = self.__classe.to_json())
+            json.dump(list_dic, f, indent=2)
 
     def __abrir(self):
         self._objetos = []
@@ -52,3 +53,7 @@ class DAO:
                     self._objetos.append(c)
         except FileNotFoundError:
             self._objetos = []
+        except json.decoder.JSONDecodeError:
+            with open(self.__arquivo, mode="w") as f:
+                json.dump([], f)
+                self._objetos = []

@@ -1,10 +1,11 @@
 class Cliente:
-    def __init__(self, id, nome, email, fone, senha):
+    def __init__(self, id, nome, email, fone, senha, tipo):
         self.id = id
         self.nome = nome
         self.email = email
         self.fone = fone
         self.senha = senha
+        self.tipo = tipo
 
     @property
     def id(self):
@@ -25,6 +26,10 @@ class Cliente:
     @property
     def senha(self):
         return self.__senha
+
+    @property
+    def tipo(self):
+        return self.__tipo
 
     @id.setter
     def id(self, id):
@@ -56,8 +61,14 @@ class Cliente:
             raise ValueError("A senha é obrigatória!")
         self.__senha = s
 
+    @tipo.setter
+    def tipo(self, t):
+        if not t in ["admin", "cliente", "entregador"]:
+            raise ValueError("Tipo do cliente não é válido!")
+        self.__tipo = t
+
     def __str__(self):
-        return f"id {self.id} - {self.nome} - {self.email} - tel. {self.fone}"
+        return f"id {self.id} - {self.nome} - {self.email} - tel. {self.fone} - tipo {self.tipo}"
 
     def to_json(self):
         return {
@@ -65,7 +76,8 @@ class Cliente:
             "nome": self.nome,
             "email": self.email,
             "fone": self.fone,
-            "senha": self.senha
+            "senha": self.senha,
+            "tipo": self.tipo
         }
 
     @classmethod

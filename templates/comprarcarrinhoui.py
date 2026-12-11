@@ -18,6 +18,7 @@ class ComprarCarrinhoUI:
             st.write(f"Total: R$ {carrinho.total:.2f}")
             if st.button("Comprar"):
                 Service.vender_carrinho(carrinho.id, carrinho.id_cliente, carrinho.total)
+                Service.criar_pedido(carrinho.id)
                 st.success("Carrinho comprado com sucesso")
                 time.sleep(2)
                 st.rerun()

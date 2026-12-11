@@ -8,15 +8,17 @@ from models.categoriadao import CategoriaDAO
 from models.produtodao import ProdutoDAO
 from models.vendadao import VendaDAO
 from models.vendaitemdao import VendaItemDAO
+from models.pedidodao import PedidoDAO
+from models.pedido import Pedido
 
 
 class Service:
     @classmethod
-    def cliente_inserir(cls, nome, email, fone, senha):
+    def cliente_inserir(cls, nome, email, fone, senha, tipo):
         for c in cls.cliente_listar():
             if c.email == email:
                 raise ValueError("E-mail já cadastrado!")
-        obj = Cliente(1, nome, email, fone, senha)
+        obj = Cliente(1, nome, email, fone, senha, tipo)
         ClienteDAO().inserir(obj)
 
     @staticmethod
@@ -28,11 +30,11 @@ class Service:
         return ClienteDAO().listar_id(id)
 
     @classmethod
-    def cliente_atualizar(cls, id, nome, email, fone, senha):
+    def cliente_atualizar(cls, id, nome, email, fone, senha, tipo):
         for c in cls.cliente_listar():
             if c.email == email and c.id != id:
                 raise ValueError("E-mail já cadastrado!")
-        obj = Cliente(id, nome, email, fone, senha)
+        obj = Cliente(id, nome, email, fone, senha, tipo)
         ClienteDAO().atualizar(obj)
 
     @classmethod
@@ -74,11 +76,11 @@ class Service:
         CategoriaDAO().excluir(id)
 
     @classmethod
-    def produto_inserir(cls, descricao, preco, estoque, id_categoria):
+    def produto_inserir(cls, descricao, preco, estoque, id_categoria, imagem):
         for produto in cls.produto_listar():
             if produto.descricao == descricao:
                 raise ValueError("Descrição já cadastrada!")
-        obj = Produto(1, descricao, preco, estoque, id_categoria)
+        obj = Produto(1, descricao, preco, estoque, id_categoria, imagem)
         ProdutoDAO().inserir(obj)
 
     @staticmethod
@@ -90,11 +92,11 @@ class Service:
         return ProdutoDAO().listar_id(id)
 
     @classmethod
-    def produto_atualizar(cls, id, descricao, preco, estoque, id_categoria):
+    def produto_atualizar(cls, id, descricao, preco, estoque, id_categoria, imagem):
         for produto in cls.produto_listar():
             if produto.descricao == descricao and produto.id != id:
                 raise ValueError("Descrição já cadastrada!")
-        obj = Produto(id, descricao, preco, estoque, id_categoria)
+        obj = Produto(id, descricao, preco, estoque, id_categoria, imagem)
         ProdutoDAO().atualizar(obj)
 
     @classmethod
@@ -112,7 +114,7 @@ class Service:
         produtos = ProdutoDAO().listar()
         for produto in produtos:
             preco = produto.preco * (porcentagem_do_preco/100)
-            cls.produto_atualizar(produto.id, produto.descricao, preco, produto.estoque, produto.id_categoria)
+            cls.produto_atualizar(produto.id, produto.descricao, preco, produto.estoque, produto.id_categoria, produto.imagem)
 
     @staticmethod
     def venda_inserir(id_cl):
@@ -122,6 +124,10 @@ class Service:
     @staticmethod
     def venda_listar():
         return VendaDAO().listar()
+
+    @staticmethod
+    def venda_listar_id(id):
+        return VendaDAO().listar_id(id)
 
     @staticmethod
     def venda_atualizar_total(id, id_cliente, novo_total):
@@ -175,11 +181,40 @@ class Service:
     def cliente_criar_admin(cls):
         for c in cls.cliente_listar():
             if c.email == "admin": return
-        cls.cliente_inserir("admin", "admin", "fone", "1234")
+        cls.cliente_inserir("admin", "admin", "fone", "1234", "admin")
 
     @staticmethod
     def cliente_autenticar(email, senha):
         for c in Service.cliente_listar():
             if c.email == email and c.senha == senha:
-                return {"id": c.id, "nome": c.nome}
+                return {"id": c.id, "nome": c.nome, "tipo": c.tipo}
         return None
+
+    @staticmethod
+    def pedido_listar():
+        return PedidoDAO().listar()
+
+    @staticmethod
+    def pedido_listar_id(id):
+        return PedidoDAO().listar_id(id)
+
+    @classmethod
+    def criar_pedido(cls, id_venda):
+        for p in cls.pedido_listar():
+            if p.id_venda == id_venda:
+                raise ValueError("Esse pedido já foi realizado!")
+        obj = Pedido(1, "pedido realizado", id_venda, None)
+        PedidoDAO().inserir(obj)
+
+    @classmethod
+    def enviar_pedido(cls, id_pedido, id_entregador):
+        pedido = cls.pedido_listar_id(id_pedido)
+        pedido.status = "enviado"
+        pedido.id_entregador = id_entregador
+        PedidoDAO().atualizar(pedido)
+
+    @classmethod
+    def entregar_pedido(cls, id_pedido):
+        pedido = cls.pedido_listar_id(id_pedido)
+        pedido.status = "entregue"
+        PedidoDAO().atualizar(pedido)

@@ -16,7 +16,7 @@ class ManterClienteUI:
 
     @staticmethod
     def listar():
-        clientes = Service.cliente_listar()
+        clientes = [cliente for cliente in Service.cliente_listar() if cliente.tipo == "cliente"]
         if len(clientes) == 0: st.write("Nenhum cliente cadastrado")
         else:
             list_dic = [obj.to_json() for obj in clientes]
@@ -31,7 +31,7 @@ class ManterClienteUI:
         senha = st.text_input("Informe a senha", type="password")
         if st.button("Inserir"):
             try:
-                Service.cliente_inserir(nome, email, fone, senha)
+                Service.cliente_inserir(nome, email, fone, senha, "cliente")
             except Exception as e:
                 st.error(e)
                 time.sleep(2)
@@ -42,7 +42,7 @@ class ManterClienteUI:
 
     @staticmethod
     def atualizar():
-        clientes = Service.cliente_listar()
+        clientes = [cliente for cliente in Service.cliente_listar() if cliente.tipo == "cliente"]
         if len(clientes) == 0: st.write("Nenhum cliente cadastrado")
         else:
             op = st.selectbox("Atualização de Clientes", clientes)
@@ -53,7 +53,7 @@ class ManterClienteUI:
             if st.button("Atualizar"):
                 id = op.id
                 try:
-                    Service.cliente_atualizar(id, nome, email, fone, senha)
+                    Service.cliente_atualizar(id, nome, email, fone, senha, "cliente")
                 except Exception as e:
                     st.error(e)
                     time.sleep(2)
@@ -64,7 +64,7 @@ class ManterClienteUI:
 
     @staticmethod
     def excluir():
-        clientes = Service.cliente_listar()
+        clientes = [cliente for cliente in Service.cliente_listar() if cliente.tipo == "cliente"]
         if len(clientes) == 0: st.write("Nenhum cliente cadastrado")
         else:
             op = st.selectbox("Exclusão de Clientes", clientes)

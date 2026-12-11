@@ -1,10 +1,11 @@
 class Produto:
-    def __init__(self, id, descricao, preco, estoque, id_categoria):
+    def __init__(self, id, descricao, preco, estoque, id_categoria, imagem):
         self.id = id
         self.descricao = descricao
         self.preco = preco
         self.estoque = estoque
         self.id_categoria = id_categoria
+        self.imagem = imagem
 
     @property
     def id(self):
@@ -25,6 +26,10 @@ class Produto:
     @property
     def id_categoria(self):
         return self.__id_categoria
+
+    @property
+    def imagem(self):
+        return self.__imagem
 
     @id.setter
     def id(self, id):
@@ -56,6 +61,10 @@ class Produto:
             raise ValueError("O valor do id_categoria deve ser maior que 0!")
         self.__id_categoria = id_cat
 
+    @imagem.setter
+    def imagem(self, img):
+        self.__imagem = img
+
     def __str__(self):
         return f"id {self.id} - {self.descricao} - R$ {self.preco:.2f} - N° no estoque: {self.estoque} - id da categoria {self.id_categoria}"
 
@@ -65,7 +74,8 @@ class Produto:
             "descricao": self.descricao,
             "preco": self.preco,
             "estoque": self.estoque,
-            "id_categoria": self.id_categoria
+            "id_categoria": self.id_categoria,
+            "imagem": self.imagem
         }
 
     @classmethod

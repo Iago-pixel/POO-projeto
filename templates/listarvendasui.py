@@ -7,9 +7,12 @@ class ListarVendasUI:
     @staticmethod
     def main():
         st.header("Lista de Vendas")
-        vendas = Service.venda_listar()
-        if len(vendas) == 0: st.write("Nenhuma venda cadastrada")
+        pedidos = Service.pedido_listar()
+        if len(pedidos) == 0: st.write("Nenhuma venda cadastrada")
         else:
-            list_dic = [obj.to_json() for obj in vendas]
+            list_dic = []
+            for pedido in pedidos:
+                venda = Service.venda_listar_id(pedido.id_venda)
+                list_dic.append({**venda.to_json(), "pedido": pedido.status})
             df = pd.DataFrame(list_dic)
             st.dataframe(df)

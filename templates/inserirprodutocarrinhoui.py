@@ -16,12 +16,23 @@ class InserirProdutoCarrinho:
                 venda_item.id_produto for venda_item in Service.venda_item_listar() if venda_item.id_venda == carrinho.id
             ]
             for produto in produtos:
-                st.write(f"{produto.descricao} -- R$ {produto.preco:.2f} -- qtd: {produto.estoque}")
+                if produto.imagem == "":
+                    st.write(f"{produto.descricao} -- R$ {produto.preco:.2f} -- qtd: {produto.estoque}")
+                else:
+                    st.image(produto.imagem, caption=produto.descricao, width="content")
+                    st.write(f"R$ {produto.preco:.2f} -- qtd: {produto.estoque}")
                 desable_button = produto.id in ids_produtos_no_carrinho or produto.estoque == 0
                 if st.button("Inserir no carrinho", key=produto.id, disabled=desable_button):
                     try:
                         Service.venda_item_inserir(produto.preco, carrinho.id, produto.id)
-                        Service.produto_atualizar(produto.id, produto.descricao, produto.preco, produto.estoque - 1, produto.id_categoria)
+                        Service.produto_atualizar(
+                            produto.id,
+                            produto.descricao,
+                            produto.preco,
+                            produto.estoque - 1,
+                            produto.id_categoria,
+                            produto.imagem
+                        )
                     except Exception as e:
                         st.error(e)
                         time.sleep(2)

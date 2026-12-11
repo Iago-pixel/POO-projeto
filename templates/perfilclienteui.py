@@ -12,10 +12,11 @@ class PerfilClienteUI:
         email = st.text_input("Informe o novo e-mail", op.email)
         fone = st.text_input("Informe o novo telefone", op.fone)
         senha = st.text_input("Informe a nova senha", op.senha, type="password")
+        tipo = st.selectbox("Tipo", ["cliente", "entregador"])
         if st.button("Atualizar"):
             id = op.id
             try:
-                Service.cliente_atualizar(id, nome, email, fone, senha)
+                Service.cliente_atualizar(id, nome, email, fone, senha, tipo)
             except Exception as e:
                 st.error(e)
                 time.sleep(2)
